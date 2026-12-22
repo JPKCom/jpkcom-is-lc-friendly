@@ -60,39 +60,59 @@ add_action( 'init', static function (): void {
     }
 }, 5 );
 
-if ( ! function_exists( function: 'lc_theme_is_livecanvas_friendly' ) ) {
+/**
+ * Define the two functions LiveCanvas looks for, unless the theme has them.
+ *
+ * Plugins load before the theme. Defining the functions right away made a theme
+ * that defines them itself, without a guard of its own, fail with "Cannot
+ * redeclare function" on every request. After `after_setup_theme` the theme's
+ * functions.php has run, and at the last priority also its own callbacks on
+ * that hook, so the theme's definitions win. LiveCanvas asks for the functions
+ * later: in admin notices, and when it prepares its editor.
+ *
+ * @since 1.1.0
+ *
+ * @return void
+ */
+function jpkcom_is_lc_friendly_define_functions(): void {
 
-  /**
-   * Signal to LiveCanvas that the active theme is LiveCanvas-friendly.
-   *
-   * LiveCanvas detects the mere existence of this function; it intentionally
-   * has no body.
-   *
-   * @since 1.0.0
-   *
-   * @return void
-   */
-  function lc_theme_is_livecanvas_friendly(): void {
+  if ( ! function_exists( function: 'lc_theme_is_livecanvas_friendly' ) ) {
 
-    // That's all ;-)
+    /**
+     * Signal to LiveCanvas that the active theme is LiveCanvas-friendly.
+     *
+     * LiveCanvas detects the mere existence of this function; it intentionally
+     * has no body.
+     *
+     * @since 1.0.0
+     *
+     * @return void
+     */
+    function lc_theme_is_livecanvas_friendly(): void {
+
+      // That's all ;-)
+
+    }
+
+  }
+
+  if ( ! function_exists( function: 'lc_theme_bootstrap_version' ) ) {
+
+    /**
+     * Tell LiveCanvas which Bootstrap version the theme targets.
+     *
+     * @since 1.0.0
+     *
+     * @return float Bootstrap version (e.g. 5.3 for the latest Bootstrap 5).
+     */
+    function lc_theme_bootstrap_version(): float {
+
+      return 5.3;
+
+    }
 
   }
 
 }
 
-if ( ! function_exists( function: 'lc_theme_bootstrap_version' ) ) {
-
-  /**
-   * Tell LiveCanvas which Bootstrap version the theme targets.
-   *
-   * @since 1.0.0
-   *
-   * @return float Bootstrap version (e.g. 5.3 for the latest Bootstrap 5).
-   */
-  function lc_theme_bootstrap_version(): float {
-
-    return 5.3;
-
-  }
-
-}
+add_action( 'after_setup_theme', 'jpkcom_is_lc_friendly_define_functions', PHP_INT_MAX );

@@ -2,7 +2,7 @@
 
 ## Plugin Overview
 
-Declares the two functions LiveCanvas looks for to treat the active theme as "LiveCanvas-friendly": `lc_theme_is_livecanvas_friendly()` (existence-only marker) and `lc_theme_bootstrap_version()` (returns the Bootstrap version, `5.3`). Both are guarded with `function_exists()` so a theme that already defines them does not trigger a redeclare fatal.
+Declares the two functions LiveCanvas looks for to treat the active theme as "LiveCanvas-friendly": `lc_theme_is_livecanvas_friendly()` (existence-only marker) and `lc_theme_bootstrap_version()` (returns the Bootstrap version, `5.3`). Both are defined on `after_setup_theme` at `PHP_INT_MAX`, guarded with `function_exists()`, so a theme that defines them itself wins.
 
 - **Text Domain:** `jpkcom-is-lc-friendly` (no header declared, defaults to slug; only used by the shared updater)
 - **Requires Plugins:** `livecanvas`
@@ -19,8 +19,9 @@ Main file (jpkcom-is-lc-friendly.php)
 ├── Plugin header (Requires Plugins: livecanvas)
 ├── JPKCOM_IS_LC_FRIENDLY_VERSION constant
 ├── init @ priority 5: boot JPKComGitPluginUpdater
-├── lc_theme_is_livecanvas_friendly() : void   (function_exists guarded; empty marker)
-└── lc_theme_bootstrap_version() : float        (function_exists guarded; returns 5.3)
+└── after_setup_theme @ PHP_INT_MAX: jpkcom_is_lc_friendly_define_functions()
+    ├── lc_theme_is_livecanvas_friendly() : void   (function_exists guarded; empty marker)
+    └── lc_theme_bootstrap_version() : float       (function_exists guarded; returns 5.3)
 ```
 
 ---
@@ -31,6 +32,8 @@ Main file (jpkcom-is-lc-friendly.php)
 |----------|--------|---------|
 | `lc_theme_is_livecanvas_friendly()` | `void` | Existence signals LiveCanvas the theme is supported |
 | `lc_theme_bootstrap_version()` | `float` `5.3` | Tells LiveCanvas which Bootstrap version the theme targets |
+
+**Why not at load time:** plugins load before the theme, so a `function_exists()` guard at load time is always true and the theme's unguarded definition is a fatal error on every request (up to 1.0.13). `after_setup_theme` is early enough: in LiveCanvas 4.9.3 the functions are asked for only in the `admin_notices` callback (`modules/onboarding.php:152`) and inside `lc_get_main_bs_version()` / `lc_get_bootstrap_version()` (`livecanvas-plugin-index.php:178`, `:185`), which the editor page calls. A theme that defines them later than `after_setup_theme` still collides.
 
 These are LiveCanvas API-contract function names (not `jpkcom_`-prefixed) and must keep their names. Pair this with an `empty.php` page template in the theme (see README Installation).
 
@@ -51,6 +54,7 @@ jpkcom-is-lc-friendly/
 ├── jpkcom-is-lc-friendly.php     ← Main: header, constant, LiveCanvas helpers, updater bootstrap
 ├── includes/
 │   └── class-plugin-updater.php  ← GitHub auto-updater (namespace: JPKComIsLcFriendlyGitUpdate)
+├── tests/                        ← Run by CI, excluded from the release ZIP
 ├── .github/workflows/release.yml ← Build ZIP, manifest, PHPDoc, deploy to gh-pages (on tag push)
 ├── phpdoc.xml                    ← phpDocumentor config
 ├── README.md                     ← Public readme (source for the WP plugin modal)
@@ -93,8 +97,14 @@ Triggered by **pushing a `v*` tag**; the workflow creates the GitHub release aut
 ## Security Checklist
 
 - `declare(strict_types=1)` in every PHP file
-- LiveCanvas helpers guarded with `function_exists()` (no redeclare fatal)
+- LiveCanvas helpers are defined after the theme has loaded and guarded with `function_exists()` (no redeclare fatal for definitions in `functions.php` or on `after_setup_theme`)
 - Updater: SHA256 verification + URL validation (audited separately)
+
+---
+
+## Tests
+
+`php tests/test-theme-functions.php` runs without WordPress: it loads the plugin, then a theme file in one of four shapes (none, unguarded, on `after_setup_theme`, only one of the functions), each in its own PHP process. Red against 1.0.13.
 
 ---
 

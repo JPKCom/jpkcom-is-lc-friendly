@@ -22,7 +22,7 @@ Enables lc_theme_is_livecanvas_friendly().
 
 ## Description
 
-Adds the following features:
+Defines the following two functions for the active theme:
 
 ```
 function lc_theme_is_livecanvas_friendly(){}
@@ -35,6 +35,10 @@ function lc_theme_bootstrap_version() {
     //return 4;  //for   Bootstrap 4 
 }
 ```
+
+A theme that already defines one of these functions, in its `functions.php` or on the `after_setup_theme` hook, keeps its own version; the plugin then only adds what is missing. The plugin's versions exist from the end of `after_setup_theme` on, so theme code that runs earlier cannot call them.
+
+If your theme defines both functions, you do not need this plugin.
 
 For more details visit: https://docs.livecanvas.com/which-themes-with-livecanvas/
 
@@ -73,6 +77,10 @@ get_footer();
 
 
 ## Changelog
+
+### 1.1.0 (unreleased)
+* Fixed: a theme that defines `lc_theme_is_livecanvas_friendly()` or `lc_theme_bootstrap_version()` itself without checking `function_exists()` made the whole site fail with "Cannot redeclare function", including the login page. Plugins load before the theme, so the check in this plugin could not help. The functions are now defined at the end of `after_setup_theme`, and the theme's own versions win
+* Changed: code in a theme's `functions.php` that calls one of the two functions while the file is loading no longer finds them; from the `after_setup_theme` hook's end on they are there as before. LiveCanvas itself only asks for them later
 
 ### 1.0.13
 * Fixed: a JPKCom plugin installed as a Git worktree or submodule, where `.git` is a file rather than a folder, is now recognised as a version-control checkout and is no longer offered the release package, which would have replaced the working tree. WordPress 7.2's own automatic updater checks the same way (updater 1.5.1)
