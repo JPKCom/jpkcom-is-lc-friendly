@@ -3,7 +3,7 @@
 **Plugin Name:** JPKCom Theme is LiveCanvas friendly  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-is-lc-friendly  
 **Description:** Enables lc_theme_is_livecanvas_friendly().  
-**Version:** 1.0.13  
+**Version:** 1.1.0  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com  
 **Contributors:** JPKCom  
@@ -12,7 +12,7 @@
 **Requires at least:** 6.9  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
-**Stable tag:** 1.0.13  
+**Stable tag:** 1.1.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Update URI:** https://github.com/JPKCom/jpkcom-is-lc-friendly
@@ -78,7 +78,7 @@ get_footer();
 
 ## Changelog
 
-### 1.1.0 (unreleased)
+### 1.1.0
 * Fixed: a theme that defines `lc_theme_is_livecanvas_friendly()` or `lc_theme_bootstrap_version()` itself without checking `function_exists()` made the whole site fail with "Cannot redeclare function", including the login page. Plugins load before the theme, so the check in this plugin could not help. The functions are now defined at the end of `after_setup_theme`, and the theme's own versions win
 * Changed: code in a theme's `functions.php` that calls one of the two functions while the file is loading no longer finds them; from the `after_setup_theme` hook's end on they are there as before. LiveCanvas itself only asks for them later
 * Changed: if a theme defines `lc_theme_bootstrap_version()` with a `function_exists()` check of its own, LiveCanvas now gets the theme's Bootstrap version. Until now it got the 5.3 of this plugin
