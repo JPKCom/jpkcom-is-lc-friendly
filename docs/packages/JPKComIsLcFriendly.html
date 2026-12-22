@@ -120,7 +120,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_JPKCOM_IS_LC_FRIENDLY_VERSION">JPKCOM_IS_LC_FRIENDLY_VERSION</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;1.0.13&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;1.1.0&#039;                            </span>
 </dt>
 
     </dl>
@@ -135,18 +135,11 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a class="" href="namespaces/default.html#function_lc_theme_is_livecanvas_friendly">lc_theme_is_livecanvas_friendly()</a>
+    <a class="" href="namespaces/default.html#function_jpkcom_is_lc_friendly_define_functions">jpkcom_is_lc_friendly_define_functions()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>Signal to LiveCanvas that the active theme is LiveCanvas-friendly.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a class="" href="namespaces/default.html#function_lc_theme_bootstrap_version">lc_theme_bootstrap_version()</a>
-    <span>
-                                &nbsp;: float    </span>
-</dt>
-<dd>Tell LiveCanvas which Bootstrap version the theme targets.</dd>
+<dd>Define the two functions LiveCanvas looks for, unless the theme has them.</dd>
 
     </dl>
 
@@ -177,7 +170,7 @@
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">JPKCOM_IS_LC_FRIENDLY_VERSION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;1.0.13&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;1.1.0&#039;</span>
 </code>
 
 
@@ -196,34 +189,38 @@
 
         </h3>
                     <article class="phpdocumentor-element -function - ">
-    <h4 class="phpdocumentor-element__name" id="function_lc_theme_is_livecanvas_friendly">
-        lc_theme_is_livecanvas_friendly()
-        <a href="namespaces/default.html#function_lc_theme_is_livecanvas_friendly" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_is_lc_friendly_define_functions">
+        jpkcom_is_lc_friendly_define_functions()
+        <a href="namespaces/default.html#function_jpkcom_is_lc_friendly_define_functions" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="jpkcom-is-lc-friendly.php"><a href="files/jpkcom-is-lc-friendly.html">jpkcom-is-lc-friendly.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">75</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Signal to LiveCanvas that the active theme is LiveCanvas-friendly.</p>
+        <p class="phpdocumentor-summary">Define the two functions LiveCanvas looks for, unless the theme has them.</p>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">lc_theme_is_livecanvas_friendly</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">jpkcom_is_lc_friendly_define_functions</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
-        <section class="phpdocumentor-description"><p>LiveCanvas detects the mere existence of this function; it intentionally
-has no body.</p>
+        <section class="phpdocumentor-description"><p>Plugins load before the theme. Defining the functions right away made a theme
+that defines them itself, without a guard of its own, fail with &quot;Cannot
+redeclare function&quot; on every request. After <code class="prettyprint">after_setup_theme</code> the theme's
+functions.php has run, and at the last priority also its own callbacks on
+that hook, so the theme's definitions win. LiveCanvas asks for the functions
+later: in admin notices, and when it prepares its editor.</p>
 </section>
 
     
     
-    <h5 class="phpdocumentor-tag-list__heading" id="function_lc_theme_is_livecanvas_friendly_tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_is_lc_friendly_define_functions_tags">
         Tags
-        <a href="namespaces/default.html#function_lc_theme_is_livecanvas_friendly_tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="namespaces/default.html#function_jpkcom_is_lc_friendly_define_functions_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
@@ -231,60 +228,12 @@ has no body.</p>
                 <span class="phpdocumentor-tag__name">since</span>
             </dt>
                             <dd class="phpdocumentor-tag-list__definition">
-                                            <span class="phpdocumentor-tag-link">1.0.0</span>
+                                            <span class="phpdocumentor-tag-link">1.1.0</span>
                                                                                                         
                                     </dd>
                         </dl>
 
     
-</article>
-                    <article class="phpdocumentor-element -function - ">
-    <h4 class="phpdocumentor-element__name" id="function_lc_theme_bootstrap_version">
-        lc_theme_bootstrap_version()
-        <a href="namespaces/default.html#function_lc_theme_bootstrap_version" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="jpkcom-is-lc-friendly.php"><a href="files/jpkcom-is-lc-friendly.html">jpkcom-is-lc-friendly.php</a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">92</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">Tell LiveCanvas which Bootstrap version the theme targets.</p>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">lc_theme_bootstrap_version</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">float</span></code>
-
-    
-    
-    
-    <h5 class="phpdocumentor-tag-list__heading" id="function_lc_theme_bootstrap_version_tags">
-        Tags
-        <a href="namespaces/default.html#function_lc_theme_bootstrap_version_tags" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h5>
-    <dl class="phpdocumentor-tag-list">
-                    <dt class="phpdocumentor-tag-list__entry">
-                <span class="phpdocumentor-tag__name">since</span>
-            </dt>
-                            <dd class="phpdocumentor-tag-list__definition">
-                                            <span class="phpdocumentor-tag-link">1.0.0</span>
-                                                                                                        
-                                    </dd>
-                        </dl>
-
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">float</span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>Bootstrap version (e.g. 5.3 for the latest Bootstrap 5).</p>
-</section>
-
-            </section>
-
 </article>
             </section>
 
@@ -315,8 +264,7 @@ has no body.</p>
                             <li class="phpdocumentor-on-this-page-section__title">Functions</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
-                                                    <li class=""><a href="namespaces/default.html#function_lc_theme_bootstrap_version">lc_theme_bootstrap_version()</a></li>
-                                                    <li class=""><a href="namespaces/default.html#function_lc_theme_is_livecanvas_friendly">lc_theme_is_livecanvas_friendly()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_is_lc_friendly_define_functions">jpkcom_is_lc_friendly_define_functions()</a></li>
                                             </ul>
                 </li>
                     </ul>

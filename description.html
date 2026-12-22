@@ -1,10 +1,18 @@
-<p>Adds the following features:</p>
+<p>Defines the following two functions for the active theme:</p>
 <pre><code>function lc_theme_is_livecanvas_friendly(){}</code></pre>
 <pre><code>function lc_theme_bootstrap_version() {
     return 5.3; //for latest Bootstrap, or
     //return 5; //for   Bootstrap 5.0 .. 5.2 , or
     //return 4;  //for   Bootstrap 4 
 }</code></pre>
+<p>A theme that already defines one of these functions, in its
+<code>functions.php</code> or on the <code>after_setup_theme</code>
+hook, keeps its own version; the plugin then only adds what is missing.
+The plugin’s versions exist from the end of
+<code>after_setup_theme</code> on, so theme code that runs earlier
+cannot call them.</p>
+<p>If your theme defines both functions, you do not need this
+plugin.</p>
 <p>For more details visit:
 https://docs.livecanvas.com/which-themes-with-livecanvas/</p>
 <h3 id="documentation">Documentation</h3>

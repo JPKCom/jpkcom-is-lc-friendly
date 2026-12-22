@@ -3,7 +3,7 @@
 **Plugin Name:** JPKCom Theme is LiveCanvas friendly  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-is-lc-friendly  
 **Description:** Enables lc_theme_is_livecanvas_friendly().  
-**Version:** 1.0.13  
+**Version:** 1.1.0  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com  
 **Contributors:** JPKCom  
@@ -12,7 +12,7 @@
 **Requires at least:** 6.9  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
-**Stable tag:** 1.0.13  
+**Stable tag:** 1.1.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Update URI:** https://github.com/JPKCom/jpkcom-is-lc-friendly
@@ -22,7 +22,7 @@ Enables lc_theme_is_livecanvas_friendly().
 
 ## Description
 
-Adds the following features:
+Defines the following two functions for the active theme:
 
 ```
 function lc_theme_is_livecanvas_friendly(){}
@@ -35,6 +35,10 @@ function lc_theme_bootstrap_version() {
     //return 4;  //for   Bootstrap 4 
 }
 ```
+
+A theme that already defines one of these functions, in its `functions.php` or on the `after_setup_theme` hook, keeps its own version; the plugin then only adds what is missing. The plugin's versions exist from the end of `after_setup_theme` on, so theme code that runs earlier cannot call them.
+
+If your theme defines both functions, you do not need this plugin.
 
 For more details visit: https://docs.livecanvas.com/which-themes-with-livecanvas/
 
@@ -73,6 +77,14 @@ get_footer();
 
 
 ## Changelog
+
+### 1.1.0
+* Fixed: a theme that defines `lc_theme_is_livecanvas_friendly()` or `lc_theme_bootstrap_version()` itself without checking `function_exists()` made the whole site fail with "Cannot redeclare function", including the login page. Plugins load before the theme, so the check in this plugin could not help. The functions are now defined at the end of `after_setup_theme`, and the theme's own versions win
+* Changed: code in a theme's `functions.php` that calls one of the two functions while the file is loading no longer finds them; from the `after_setup_theme` hook's end on they are there as before. LiveCanvas itself only asks for them later
+* Changed: if a theme defines `lc_theme_bootstrap_version()` with a `function_exists()` check of its own, LiveCanvas now gets the theme's Bootstrap version. Until now it got the 5.3 of this plugin
+* Fixed: every JPKCom plugin looked up the address of the update server on every page view. That normally takes milliseconds, but while the name service (DNS) of the server did not answer, each plugin delayed every page by up to ten seconds. The lookup now only happens when updates are actually requested (updater 1.5.2)
+* Fixed: after a failed request to the update server, "View details" and a clicked update of a JPKCom plugin were refused for up to an hour with a message about a failed security verification, and `wp plugin update <plugin>` answered "already updated". All three now ask the server again, and say that the update information is not available if that is the reason; `wp plugin update <plugin>` then ends with an error (exit code 1) instead of success. The checksum check of every package is unchanged
+* Added: "Check again" on the Updates screen now also asks for new versions of the JPKCom plugins. Until now a new release could take up to 30 hours to appear there
 
 ### 1.0.13
 * Fixed: a JPKCom plugin installed as a Git worktree or submodule, where `.git` is a file rather than a folder, is now recognised as a version-control checkout and is no longer offered the release package, which would have replaced the working tree. WordPress 7.2's own automatic updater checks the same way (updater 1.5.1)
