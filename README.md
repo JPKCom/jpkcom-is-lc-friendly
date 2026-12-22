@@ -81,6 +81,7 @@ get_footer();
 ### 1.1.0 (unreleased)
 * Fixed: a theme that defines `lc_theme_is_livecanvas_friendly()` or `lc_theme_bootstrap_version()` itself without checking `function_exists()` made the whole site fail with "Cannot redeclare function", including the login page. Plugins load before the theme, so the check in this plugin could not help. The functions are now defined at the end of `after_setup_theme`, and the theme's own versions win
 * Changed: code in a theme's `functions.php` that calls one of the two functions while the file is loading no longer finds them; from the `after_setup_theme` hook's end on they are there as before. LiveCanvas itself only asks for them later
+* Changed: if a theme defines `lc_theme_bootstrap_version()` with a `function_exists()` check of its own, LiveCanvas now gets the theme's Bootstrap version. Until now it got the 5.3 of this plugin
 
 ### 1.0.13
 * Fixed: a JPKCom plugin installed as a Git worktree or submodule, where `.git` is a file rather than a folder, is now recognised as a version-control checkout and is no longer offered the release package, which would have replaced the working tree. WordPress 7.2's own automatic updater checks the same way (updater 1.5.1)
