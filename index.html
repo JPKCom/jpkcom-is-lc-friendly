@@ -1,33 +1,17 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>JPKCom Plugin Docs</title>
-  <style>
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simpledotcss/2.3.7/simple.min.css" />
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JPKCom Theme is LiveCanvas friendly</title>
+	<link rel="stylesheet" href="https://jpkcom.github.io/jpkcss/v1/jpkcss-brand.min.css">
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">Plugin Documentation</h1>
+<a href="#_main">Skip to content</a>
+<header>
+<p><strong>Plugin Documentation</strong></p>
 </header>
+<main id="_main" tabindex="-1">
 <h1 id="jpkcom-theme-is-livecanvas-friendly">JPKCom Theme is LiveCanvas
 friendly</h1>
 <p><strong>Plugin Name:</strong> JPKCom Theme is LiveCanvas
@@ -53,10 +37,17 @@ https://www.gnu.org/licenses/gpl-2.0.html<br />
 <strong>Update URI:</strong>
 https://github.com/JPKCom/jpkcom-is-lc-friendly</p>
 <p>Enables lc_theme_is_livecanvas_friendly().</p>
+<nav aria-label="Contents">
+<ul>
+<li><a href="#description">Description</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#changelog">Changelog</a></li>
+</ul>
+</nav>
 <h2 id="description">Description</h2>
 <p>Defines the following two functions for the active theme:</p>
-<pre><code>function lc_theme_is_livecanvas_friendly(){}</code></pre>
-<pre><code>function lc_theme_bootstrap_version() {
+<pre tabindex="0"><code>function lc_theme_is_livecanvas_friendly(){}</code></pre>
+<pre tabindex="0"><code>function lc_theme_bootstrap_version() {
     return 5.3; //for latest Bootstrap, or
     //return 5; //for   Bootstrap 5.0 .. 5.2 , or
     //return 4;  //for   Bootstrap 4 
@@ -88,7 +79,7 @@ theme folder.</li>
 <li>In this folder, create a file called <code>empty.php</code> with the
 following code:</li>
 </ol>
-<pre><code>&lt;?php
+<pre tabindex="0"><code>&lt;?php
 /* Template Name: Empty */
 
 defined( &#39;ABSPATH&#39; ) || exit;
@@ -303,5 +294,6 @@ the LiveCanvas helper functions with <code>function_exists()</code></li>
 <ul>
 <li>Initial Release</li>
 </ul>
+</main>
 </body>
 </html>
